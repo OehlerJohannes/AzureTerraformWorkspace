@@ -39,6 +39,16 @@ module "azure_resources" {
   tags                 = var.tags
 }
 
+module "networking" {
+  source = "./modules/networking"
+
+  resource_group_name     = module.azure_resources.resource_group_name
+  location                = var.location
+  workspace_name          = var.workspace_name
+  databricks_workspace_id = module.azure_resources.workspace_id
+  tags                    = var.tags
+}
+
 module "unity_catalog" {
   source = "./modules/unity_catalog"
 
