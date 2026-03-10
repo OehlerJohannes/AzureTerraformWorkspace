@@ -34,7 +34,7 @@ output "private_nsg_id" {
   value = azurerm_network_security_group.private.id
 }
 
-output "private_endpoint_ip" {
-  description = "Private IP of the Databricks backend private endpoint"
-  value       = azurerm_private_endpoint.databricks_backend.private_service_connection[0].private_ip_address
+output "private_dns_zone_id" {
+  description = "Resource ID of the Databricks private DNS zone"
+  value       = azurerm_private_dns_zone.databricks.id
 }

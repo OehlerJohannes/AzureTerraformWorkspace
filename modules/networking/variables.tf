@@ -13,11 +13,6 @@ variable "workspace_name" {
   type        = string
 }
 
-variable "databricks_workspace_id" {
-  description = "Resource ID of the Databricks workspace (for the private endpoint)"
-  type        = string
-}
-
 variable "vnet_address_space" {
   description = "Address space for the VNet"
   type        = string

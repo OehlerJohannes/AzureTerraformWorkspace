@@ -28,6 +28,15 @@ provider "databricks" {
   host = module.azure_resources.workspace_url
 }
 
+module "networking" {
+  source = "./modules/networking"
+
+  resource_group_name = var.resource_group_name
+  location            = var.location
+  workspace_name      = var.workspace_name
+  tags                = var.tags
+}
+
 module "azure_resources" {
   source = "./modules/azure_resources"
 
@@ -37,16 +46,15 @@ module "azure_resources" {
   storage_account_name = var.storage_account_name
   sku                  = var.databricks_sku
   tags                 = var.tags
-}
 
-module "networking" {
-  source = "./modules/networking"
-
-  resource_group_name     = module.azure_resources.resource_group_name
-  location                = var.location
-  workspace_name          = var.workspace_name
-  databricks_workspace_id = module.azure_resources.workspace_id
-  tags                    = var.tags
+  # VNet injection + private endpoint
+  vnet_id             = module.networking.vnet_id
+  public_subnet_name  = module.networking.public_subnet_name
+  private_subnet_name = module.networking.private_subnet_name
+  public_nsg_id       = module.networking.public_nsg_id
+  private_nsg_id      = module.networking.private_nsg_id
+  pe_subnet_id        = module.networking.privatelink_subnet_id
+  private_dns_zone_id = module.networking.private_dns_zone_id
 }
 
 module "unity_catalog" {

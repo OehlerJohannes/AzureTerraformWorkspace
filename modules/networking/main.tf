@@ -91,29 +91,6 @@ resource "azurerm_subnet" "privatelink" {
 }
 
 # -------------------------------------------------------------------
-# Private Endpoint — Databricks backend (databricks_ui_api)
-# -------------------------------------------------------------------
-resource "azurerm_private_endpoint" "databricks_backend" {
-  name                = "pe-${var.workspace_name}-backend"
-  location            = var.location
-  resource_group_name = var.resource_group_name
-  subnet_id           = azurerm_subnet.privatelink.id
-  tags                = var.tags
-
-  private_service_connection {
-    name                           = "psc-${var.workspace_name}-backend"
-    private_connection_resource_id = var.databricks_workspace_id
-    is_manual_connection           = false
-    subresource_names              = ["databricks_ui_api"]
-  }
-
-  private_dns_zone_group {
-    name                 = "dns-group-databricks"
-    private_dns_zone_ids = [azurerm_private_dns_zone.databricks.id]
-  }
-}
-
-# -------------------------------------------------------------------
 # Private DNS Zone — privatelink.azuredatabricks.net
 # -------------------------------------------------------------------
 resource "azurerm_private_dns_zone" "databricks" {
